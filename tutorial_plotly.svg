@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="100%" height="220" style="background:#fff; border:1px solid #ddd; border-radius:8px; margin: 10px 0;">
+  
+  <style>
+    .cursor {
+      animation: moveCursor 6s infinite ease-in-out;
+    }
+    .legend-item1 {
+      animation: toggleLegend1 6s infinite;
+    }
+    .legend-item2 {
+      animation: toggleLegend2 6s infinite;
+    }
+    .scatter-group1 {
+      animation: toggleScatter1 6s infinite;
+    }
+    .scatter-group2 {
+      animation: toggleScatter2 6s infinite;
+    }
+    .legend-item3 {
+      opacity: 0.3;
+    }
+    .circle1 { fill: #942F16; opacity: 0.75; }
+    .circle2 { fill: #80973E; opacity: 0.85; }
+    .circle3 { fill: #015486; opacity: 0.15; }
+    
+    @keyframes moveCursor {
+      0%   { transform: translate(250px, 180px); }
+      15%  { transform: translate(40px, 60px); }
+      20%  { transform: translate(40px, 60px) scale(0.9); } /* Clic 1 */
+      25%  { transform: translate(40px, 60px); }
+      40%  { transform: translate(40px, 90px); }
+      45%  { transform: translate(40px, 90px) scale(0.9); } /* Clic 2 */
+      50%  { transform: translate(40px, 90px); }
+      70%  { transform: translate(250px, 180px); }
+      100% { transform: translate(250px, 180px); }
+    }
+
+    /* La leyenda se prende */
+    @keyframes toggleLegend1 {
+      0%, 15% { opacity: 0.3; }
+      20%, 100% { opacity: 1; }
+    }
+    @keyframes toggleLegend2 {
+      0%, 40% { opacity: 0.3; }
+      45%, 100% { opacity: 1; }
+    }
+
+    /* Los puntos (scatter) aparecen de 0 a 1 */
+    @keyframes toggleScatter1 {
+      0%, 15% { opacity: 0; }
+      20%, 100% { opacity: 1; }
+    }
+    @keyframes toggleScatter2 {
+      0%, 40% { opacity: 0; }
+      45%, 100% { opacity: 1; }
+    }
+  </style>
+
+  <text x="20" y="25" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Ejemplo: Aislar el par de P. melanura</text>
+  
+  <!-- Leyenda simulada -->
+  <g class="legend-item1" transform="translate(20, 55)">
+    <circle cx="0" cy="0" r="6" fill="#942F16"/>
+    <text x="15" y="4" font-family="Arial" font-size="13" fill="#333">Pyrrhura melanura modelo</text>
+  </g>
+  
+  <g class="legend-item2" transform="translate(20, 85)">
+    <circle cx="0" cy="0" r="6" fill="#80973E"/>
+    <text x="15" y="4" font-family="Arial" font-size="13" fill="#333">Pyrrhura melanura</text>
+  </g>
+
+  <g class="legend-item3" transform="translate(20, 115)">
+    <circle cx="0" cy="0" r="6" fill="#015486"/>
+    <text x="15" y="4" font-family="Arial" font-size="13" fill="#333">Pyrrhura orcesi modelo</text>
+  </g>
+
+  <!-- Gráfico de dispersión simulado -->
+  <!-- Área del gráfico -->
+  <rect x="220" y="40" width="250" height="150" fill="#fdfdfd" stroke="#eee" rx="4"/>
+  
+  <!-- Puntos del Grupo 3 (Orcesi) - apagados en gris de fondo -->
+  <g class="scatter-group3" transform="translate(220, 40)">
+    <circle cx="200" cy="120" r="4" class="circle3"/>
+    <circle cx="210" cy="110" r="4" class="circle3"/>
+    <circle cx="195" cy="130" r="4" class="circle3"/>
+    <circle cx="185" cy="115" r="4" class="circle3"/>
+    <circle cx="215" cy="125" r="4" class="circle3"/>
+    <circle cx="170" cy="140" r="4" class="circle3"/>
+    <circle cx="190" cy="100" r="4" class="circle3"/>
+    <circle cx="160" cy="125" r="4" class="circle3"/>
+  </g>
+
+  <!-- Puntos del Grupo 1 (Modelo melanura) -->
+  <g class="scatter-group1" transform="translate(220, 40)">
+    <!-- Cluster denso -->
+    <circle cx="100" cy="70" r="4.5" class="circle1"/>
+    <circle cx="110" cy="85" r="4.5" class="circle1"/>
+    <circle cx="90"  cy="95" r="4.5" class="circle1"/>
+    <circle cx="120" cy="60" r="4.5" class="circle1"/>
+    <circle cx="85"  cy="80" r="4.5" class="circle1"/>
+    <circle cx="130" cy="75" r="4.5" class="circle1"/>
+    <circle cx="105" cy="50" r="4.5" class="circle1"/>
+    <circle cx="115" cy="95" r="4.5" class="circle1"/>
+    <circle cx="95"  cy="60" r="4.5" class="circle1"/>
+    <circle cx="125" cy="90" r="4.5" class="circle1"/>
+    <circle cx="75"  cy="85" r="4.5" class="circle1"/>
+  </g>
+  
+  <!-- Puntos del Grupo 2 (Etiqueta real melanura) superpuestos -->
+  <g class="scatter-group2" transform="translate(220, 40)">
+    <circle cx="102" cy="72" r="3.5" class="circle2"/>
+    <circle cx="112" cy="82" r="3.5" class="circle2"/>
+    <circle cx="88"  cy="92" r="3.5" class="circle2"/>
+    <circle cx="125" cy="62" r="3.5" class="circle2"/>
+    <circle cx="87"  cy="78" r="3.5" class="circle2"/>
+    <circle cx="128" cy="73" r="3.5" class="circle2"/>
+    <circle cx="108" cy="52" r="3.5" class="circle2"/>
+    <circle cx="98"  cy="64" r="3.5" class="circle2"/>
+    <circle cx="118" cy="88" r="3.5" class="circle2"/>
+    <circle cx="140" cy="110" r="3.5" class="circle2"/> <!-- pequeño offset / outlier -->
+    <circle cx="72"  cy="82" r="3.5" class="circle2"/>
+  </g>
+
+  <!-- Ejes decorativos -->
+  <line x1="220" y1="190" x2="470" y2="190" stroke="#ccc" stroke-width="1"/>
+  <line x1="220" y1="40" x2="220" y2="190" stroke="#ccc" stroke-width="1"/>
+  <text x="330" y="205" font-family="Arial" font-size="10" fill="#999">UMAP 1</text>
+  <text x="180" y="115" font-family="Arial" font-size="10" fill="#999" transform="rotate(-90 200,115)">UMAP 2</text>
+
+  <!-- Cursor del mouse -->
+  <g class="cursor" transform="translate(250, 150)">
+    <path d="M0,0 L0,20 L5,15 L9,24 L13,22 L9,13 L15,13 Z" fill="#000" stroke="#fff" stroke-width="1.5"/>
+  </g>
+
+</svg>
